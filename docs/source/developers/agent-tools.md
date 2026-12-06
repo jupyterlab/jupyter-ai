@@ -22,10 +22,12 @@ schema. Functions can be synchronous or `async`.
 ```python
 # my_package/tools.py
 
+
 def word_count(path: str) -> int:
     """Count the words in a text file of the workspace."""
     with open(path, encoding="utf-8") as f:
         return len(f.read().split())
+
 
 TOOLS = [
     "my_package.tools:word_count",
