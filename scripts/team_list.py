@@ -6,9 +6,15 @@ with colon fences, so ``conf.py`` needs::
 
     extensions = ["myst_parser", "sphinx_design", ...]
     myst_enable_extensions = ["colon_fence", ...]
+
+Authentication: the token is taken from ``GH_TOKEN`` or ``GITHUB_TOKEN`` if
+set, otherwise from the GitHub CLI (``gh auth token``). The token needs the
+``read:org`` scope to list team members.
 """
 
 import os
+import shutil
+import subprocess
 import sys
 
 import requests
@@ -16,6 +22,7 @@ import requests
 ORG = "jupyterlab"
 TEAM = "jupyter-ai-admin"
 API = "https://api.github.com"
+GH_HOST = "github.com"
 
 AVATAR_SIZE = 200  # pixels; GitHub serves a square image of this size
 
@@ -42,12 +49,40 @@ CARD_TEMPLATE = """
 :::"""
 
 
+def gh_cli_token():
+    """Return the token the GitHub CLI is logged in with, or None."""
+    gh = shutil.which("gh")
+    if not gh:
+        return None
+    try:
+        result = subprocess.run(
+            [gh, "auth", "token", "--hostname", GH_HOST],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    token = result.stdout.strip()
+    return token if result.returncode == 0 and token else None
+
+
+def get_token():
+    """Return a token from the environment, falling back to the gh CLI."""
+    for var in ("GH_TOKEN", "GITHUB_TOKEN"):
+        token = os.environ.get(var)
+        if token:
+            return token
+    return gh_cli_token()
+
+
 def make_session():
-    token = os.environ.get("GH_TOKEN")
+    token = get_token()
     if not token:
         sys.exit(
-            "No token found. Please export a GH_TOKEN with permission "
-            "to read team members."
+            "No GitHub token found. Either export GH_TOKEN (or GITHUB_TOKEN) "
+            "with permission to read team members, or log in with the GitHub "
+            "CLI: gh auth login --scopes read:org"
         )
     session = requests.Session()
     session.headers.update(

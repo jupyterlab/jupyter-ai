@@ -1,6 +1,6 @@
-(steering-council-team)=
+(jupyter-ai-maintainers)=
 
-### Jupyter AI Council
+### Jupyter AI Maintainers
 
 ::::{grid} 2 3 4 4
 :gutter: 3
