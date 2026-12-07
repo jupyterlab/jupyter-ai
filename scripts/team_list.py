@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the Jupyter AI steering council as MyST Markdown for the docs.
+"""Print the Jupyter AI maintainers as MyST Markdown for the docs.
 
 The output uses sphinx-design's ``grid`` and ``grid-item-card`` directives
 with colon fences, so ``conf.py`` needs::
@@ -20,9 +20,9 @@ API = "https://api.github.com"
 AVATAR_SIZE = 200  # pixels; GitHub serves a square image of this size
 
 # Columns at the xs, sm, md and lg breakpoints.
-GRID_OPEN = """(steering-council-team)=
+GRID_OPEN = """(jupyter-ai-maintainers)=
 
-### Jupyter AI Council
+### Jupyter AI Maintainers
 
 ::::{grid} 2 3 4 4
 :gutter: 3
