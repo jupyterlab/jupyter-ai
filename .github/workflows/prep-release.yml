@@ -33,7 +33,7 @@ jobs:
 
       - name: Prep Release
         id: prep-release
-        uses: jupyter-server/jupyter_releaser/.github/actions/prep-release@22aa25e85d4813f996f30ba5ba8a9a82be495a94  # v1.12.0
+        uses: jupyter-server/jupyter_releaser/.github/actions/prep-release@775577b212f5ee64df550745ae3d80a2d2691379  # v1.12.2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version_spec: ${{ github.event.inputs.version_spec }}
