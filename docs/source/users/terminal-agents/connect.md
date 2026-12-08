@@ -93,6 +93,17 @@ Add the server to `opencode.json` in your project, or to
 ```
 :::
 
+:::{tab-item} Pi
+:sync: pi
+
+```bash
+pi mcp add jupyter -- jupyter-server-mcp-proxy
+```
+
+Pi saves the server in `~/.pi/agent/mcp.json`, for every project. Add
+`--local` to register the server for the current project only.
+:::
+
 :::{tab-item} Other agents
 :sync: other
 
@@ -118,7 +129,8 @@ session.
 1. Make sure JupyterLab is open in a browser tab. Most tools run in that tab,
    so they wait for it.
 2. In the agent, list the MCP servers: `/mcp` in Claude Code, Codex, and
-   Gemini CLI. The `jupyter` server should be connected.
+   Gemini CLI, or `pi mcp list` for Pi. The `jupyter` server should be
+   connected.
 3. Ask the agent to do something in JupyterLab, for example:
 
    > Open README.md in JupyterLab.
@@ -221,6 +233,15 @@ codex mcp add jupyter -- \
 ```
 :::
 
+:::{tab-item} Pi
+:sync: pi
+
+```bash
+pi mcp add jupyter -- \
+  uvx --from jupyter-server-mcp jupyter-server-mcp-proxy
+```
+:::
+
 :::{tab-item} Other agents
 :sync: other
 
@@ -300,6 +321,14 @@ Add the server to `./.vibe/config.toml` or `~/.vibe/config.toml`:
 name = "jupyter"
 transport = "streamable-http"
 url = "http://localhost:3001/mcp"
+```
+:::
+
+:::{tab-item} Pi
+:sync: pi
+
+```bash
+pi mcp add jupyter --url http://localhost:3001/mcp
 ```
 :::
 

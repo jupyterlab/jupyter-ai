@@ -53,7 +53,7 @@ JupyterLite.
 | --- | --- | --- | --- |
 | **You talk to the agent in** | The agent's own interface: a terminal, a desktop app, or an editor | A chat panel in JupyterLab | A chat panel in JupyterLab, Jupyter Notebook, or JupyterLite |
 | **The agent runs** | In its own process, started by you | In a process started by the Jupyter server | In the browser tab |
-| **Agents** | Any agent that supports MCP | Agents that support ACP: Claude, Codex, GitHub Copilot, Gemini, Goose, Kiro, Mistral Vibe, OpenCode, and more | Jupyternaut, with models from Anthropic, Google, Mistral, OpenAI, OpenRouter, or any OpenAI-compatible server |
+| **Agents** | Any agent that supports MCP | Agents that support ACP: Claude, Codex, GitHub Copilot, Gemini, Goose, Kiro, Mistral Vibe, OpenCode, Pi, and more | Jupyternaut, with models from Anthropic, Google, Mistral, OpenAI, OpenRouter, or any OpenAI-compatible server |
 | **Model access** | The agent's own sign-in or API key | The agent's own sign-in or API key | An API key, or a local model server |
 | **Acts on JupyterLab through** | The Jupyter MCP server | The Jupyter MCP server | JupyterLab commands, directly |
 | **Needs a Jupyter server** | Yes | Yes | No: also runs in JupyterLite |

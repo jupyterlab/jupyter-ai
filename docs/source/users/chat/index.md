@@ -2,7 +2,7 @@
 
 The `jupyter-ai` package adds a chat panel to JupyterLab, where you work with
 AI agents such as Claude, Codex, GitHub Copilot, Gemini, Goose, Kiro, Mistral
-Vibe, and OpenCode. Jupyter AI connects to these agents through the
+Vibe, OpenCode, and Pi. Jupyter AI connects to these agents through the
 [Agent Client Protocol (ACP)](https://agentclientprotocol.com), and detects
 them automatically when they are installed.
 
@@ -82,6 +82,7 @@ use:
 - [Kiro CLI](https://kiro.dev/docs/cli/installation/)
 - [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction/install)
 - [OpenCode](https://opencode.ai/docs/#install)
+- [Pi](https://pi.dev/docs/latest/quickstart)
 
 Some agents also require an additional ACP adapter or package to become
 available in Jupyter AI. If your agent is listed below, you will also need to
@@ -109,7 +110,23 @@ install the corresponding package:
 
 ```
 
+```{tab} Pi
+
+    npm install -g pi-acp
+
+```
+
 ````
+
+:::{note}
+Pi connects through [`pi-acp`](https://github.com/svkozak/pi-acp), a community
+adapter, and it does not work like the other agents in two ways:
+
+- Pi does not get the Jupyter MCP server from Jupyter AI. To let Pi work with
+  notebooks, register the server in Pi one time, as described in
+  {doc}`/users/terminal-agents/connect`.
+- Pi does not ask for your permission before it writes files or runs commands.
+:::
 
 :::{tip}
 If you use a Conda environment manager, we recommend installing the ACP agent
