@@ -101,6 +101,10 @@ html_theme_options = {
             "title": "Developers",
             "url": "developers/index",
         },
+        {
+            "title": "About",
+            "url": "about",
+        },
     ],
 }
 
