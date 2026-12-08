@@ -24,7 +24,6 @@ can call, see {doc}`agent-tools`.
 :hidden:
 :maxdepth: 3
 
-about
 agent-tools
 entry_points_api/index.md
 ```
