@@ -128,9 +128,8 @@ session.
 
 1. Make sure JupyterLab is open in a browser tab. Most tools run in that tab,
    so they wait for it.
-2. In the agent, list the MCP servers: `/mcp` in Claude Code, Codex, and
-   Gemini CLI, or `pi mcp list` for Pi. The `jupyter` server should be
-   connected.
+2. In the agent, list the MCP servers: `/mcp` in Claude Code, Codex, Gemini
+   CLI, and Pi. The `jupyter` server should be connected.
 3. Ask the agent to do something in JupyterLab, for example:
 
    > Open README.md in JupyterLab.
