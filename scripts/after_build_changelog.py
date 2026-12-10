@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 """Insert the standard Jupyter AI release-notes preamble into CHANGELOG.md.
 
 Runs as a jupyter-releaser ``after-build-changelog`` hook (see the
@@ -38,7 +37,8 @@ def build_preamble(version: str) -> str:
         "and GitHub workflows. All source code now lives in Jupyter AI's "
         "various subpackages, whose changes are reported in the official "
         "documentation linked above.\n\n"
-        "---\n"
+        # Same thematic break that mdformat writes elsewhere in the changelog.
+        "______________________________________________________________________\n"
     )
 
 

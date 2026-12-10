@@ -3,7 +3,7 @@
 Self-contained and fast: no network, no jupyter-releaser. Verifies the two
 properties that matter for the hook — it touches only the newest entry, and it
 does nothing for prereleases — plus idempotency and the exact layout
-(``## <version>`` heading kept, blurb, ``---``, then the rest of the entry).
+(``## <version>`` heading kept, blurb, a ``___`` separator, then the rest of the entry).
 """
 
 from __future__ import annotations
@@ -66,16 +66,18 @@ def test_touches_only_the_new_entry(tmp_path, monkeypatch):
     assert "for the complete v3.4.5 release notes" in block
 
 
-def test_layout_keeps_h2_then_blurb_then_separator_then_changelog(tmp_path, monkeypatch):
+def test_layout_keeps_h2_then_blurb_then_separator_then_changelog(
+    tmp_path, monkeypatch
+):
     _, out = _run(tmp_path, monkeypatch, FINAL)
     block = out[out.index(mod.START) : out.index(mod.END)]
 
     heading = block.index("## 3.4.5")
     blurb = block.index("for the complete v3.4.5 release notes")
-    separator = block.index("\n---\n")
+    separator = block.index("\n" + "_" * 70 + "\n")
     full_changelog = block.index("([Full Changelog]")
 
-    # ## <version>  ->  blurb  ->  ---  ->  (Full Changelog)
+    # ## <version>  ->  blurb  ->  ___  ->  (Full Changelog)
     assert heading < blurb < separator < full_changelog
 
 
