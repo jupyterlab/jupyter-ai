@@ -140,10 +140,24 @@ order (drop any that don't apply):
 - `## Highlights` — the handful of changes users will care about most.
 - `## Major bugs fixed` — notable fixes, in plain "what was broken, now works"
   terms.
+- `## Upgrade notes` — what users must do or know when they upgrade: new
+  minimum versions, renamed packages or IDs, removed behavior.
 - `## API changes` — for extension developers: what they can now build, and the
   methods they'd implement.
 - Optional `:::{note}` admonitions for caveats or forward-looking context.
 - The auto-generated per-subpackage changelog follows as the full changelog.
+
+For a minor release, give each main highlight its own `###` heading and, where
+it helps, a screenshot of a real agent. Put the images in
+`docs/source/_static/releases/` as `<version>-<topic>.webp` and embed them with
+raw HTML, as the other docs pages do:
+
+```
+<img src="../_static/releases/3.3-pi-chat.webp"
+    alt="..."
+    width="100%"
+    class="screenshot" />
+```
 
 ### Style, learned from real edits
 
