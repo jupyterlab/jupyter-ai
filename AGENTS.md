@@ -105,6 +105,27 @@ the doc-submodule registry, so a dependency whose docs we don't aggregate
 pulling its docs into this site. A dependency whose changelog is missing from a
 generated page is registered in neither.
 
+### The user-facing changelog
+
+Each minor release also gets a `## vX.Y` section at the top of `CHANGELOG.md`,
+above the `<!-- <START NEW CHANGELOG ENTRY> -->` marker, in the style of the
+JupyterLab and Jupyter Notebook changelogs. It describes the main changes of
+the release for users: one `###` section with a screenshot for each highlight,
+then short lists of other improvements, bug fixes, requirements, and changes
+for administrators and extension developers. The docs include `CHANGELOG.md`
+as the **Changelog** page (`docs/source/changelog.md`).
+
+- Write the section by hand. Jupyter Releaser adds its entries below the
+  marker and does not change the section.
+- Link to docs pages and images with paths from the repository root, such as
+  `docs/source/users/chat/index.md`, so that the links work both on GitHub and
+  in the docs.
+- Put the screenshots in `docs/source/_static/changelog_assets/`, named
+  `<minor>-<topic>.webp`, for example `3.3-pi-chat.webp`. Take them with real
+  agents at a device scale factor of 2, and give each Markdown image an alt
+  text that describes it.
+- The style rules for the summary below also apply.
+
 ### Generating the page (Step 0 workflow)
 
 The page is produced by the **"Step 0: Prep release documentation"** workflow

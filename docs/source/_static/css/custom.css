@@ -1,4 +1,8 @@
-img.screenshot {
+/*
+ * The changelog uses Markdown images, which cannot set the screenshot class.
+ */
+img.screenshot,
+section#changelog img {
     box-shadow: 0 .2rem .5rem rgba(0,0,0,.1), 0 0 .0625rem rgba(0,0,0,.1);
     display: block;
     margin-left: auto;

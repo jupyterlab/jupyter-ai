@@ -102,6 +102,10 @@ html_theme_options = {
             "url": "developers/index",
         },
         {
+            "title": "Changelog",
+            "url": "changelog",
+        },
+        {
             "title": "About",
             "url": "about",
         },

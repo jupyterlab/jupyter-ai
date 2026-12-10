@@ -1,5 +1,208 @@
 # Changelog
 
+This page describes the main changes in each minor release of Jupyter AI,
+starting with Jupyter AI 3.3. The [release notes](docs/source/releases/index.md)
+list all the changes in Jupyter AI and its subpackages. The entries at the end
+of this page, from 3.2.0 down, list the changes in this repository only.
+
+To upgrade, see [Versioning and upgrading](docs/source/users/versioning.md).
+
+## v3.3
+
+Jupyter AI 3.3 adds the Pi coding agent, makes the chat input toolbar fit narrow
+panels, and introduces `jupyter-ai-core`, a new package for the coding agents
+that you run in a terminal. Agents can now also work on notebooks when
+JupyterLab is not open in a browser.
+
+Jupyter AI 3.3 requires Python 3.11 or later.
+
+### A chat input toolbar that fits any panel width
+
+The persona picker, the usage gauge, the model picker and each agent setting are
+now separate items in the chat input toolbar. When the chat is too narrow to
+show all of them, the items that do not fit move into a **More commands** menu
+above the input, and the Send button stays visible. You can now pick an agent,
+switch its model and change its settings in a narrow side panel.
+
+![A Pi chat in a narrow side panel next to a notebook. Above the chat input, the More commands menu shows the model picker, the thinking level and the attach button.](docs/source/_static/changelog_assets/3.3-toolbar-overflow.webp)
+
+### Chat with the Pi coding agent
+
+Jupyter AI now supports [Pi](https://github.com/earendil-works/pi), an open
+source coding agent that works with many model providers. Install Pi and its ACP
+adapter, restart JupyterLab, then pick **Pi** in the persona picker:
+
+```bash
+npm install -g @earendil-works/pi-coding-agent pi-acp
+```
+
+Pi does not ask for your permission before it edits files or runs commands, and
+it does not get the Jupyter tools from Jupyter AI. To let Pi work with your
+notebooks, register the Jupyter MCP server once:
+
+```bash
+pi mcp add jupyter -- jupyter-server-mcp-proxy
+```
+
+![Pi answers a question about weather.ipynb in a chat next to the notebook, after it reads the notebook file.](docs/source/_static/changelog_assets/3.3-pi-chat.webp)
+
+### Send code to the chat without typing a message
+
+You can now send the selected code, or the active notebook cell, to the chat
+when the chat input is empty. Turn on `sendWithSelection` in **Settings** →
+**Settings Editor** → **Chat**, select some code, then click the arrow next to
+the Send button and select **Send message with selection**.
+
+![The menu next to the Send button offers to send a message with the five lines selected in a notebook cell.](docs/source/_static/changelog_assets/3.3-send-with-selection.webp)
+
+### JupyterLab for coding agents in your terminal
+
+The new `jupyter-ai-core` package installs JupyterLab with what a coding agent
+in your terminal needs to work with it: the Jupyter MCP server, JupyterLab
+commands for agents, and live updates of the open text files, Markdown previews
+and images that the agent changes. Use it with Claude Code, Codex or another
+agent when you do not need the agent chat:
+
+```bash
+pip install jupyter-ai-core
+```
+
+The `jupyter-ai` package now includes `jupyter-ai-core`, so a terminal agent
+connects to a full Jupyter AI install in the same way. To set up JupyterLab and
+connect your agent, see
+[Terminal coding agents](docs/source/users/terminal-agents/index.md).
+
+### Agents work on notebooks when JupyterLab is not open
+
+Without real-time collaboration, the tools of the `jupyter-ai` package that
+read, edit and run a notebook no longer need JupyterLab to be open in a
+browser. Before, they stopped with a timeout error. Now, when JupyterLab is not
+open, an agent edits the notebook file, runs its cells in the notebook's kernel
+on the server, and saves the outputs to the file. When you open the notebook
+later, it shows the new cells and their outputs. An agent can also run cells and
+read their outputs without changing the notebook.
+
+Also without real-time collaboration, the changes that an agent makes to a
+notebook in JupyterLab are now saved at once. You no longer lose them when you
+close the tab without saving.
+
+### Terminal coding agents
+
+- An agent now connects only to a Jupyter server that serves the folder where
+  the agent started, even when only one server runs. Before, an agent started
+  in another folder connected to the only running server, and could change the
+  files of another project. When no server serves the folder, the proxy stops
+  and lists the running servers. To choose a server yourself, use the `--url`
+  option or the `JUPYTER_SERVER_MCP_URL` environment variable. See
+  [Connect your agent](docs/source/users/terminal-agents/connect.md).
+- Tools that need JupyterLab in the browser, such as opening a file, now stop
+  at once with a clear message when JupyterLab is not open in a browser.
+  Before, they waited and then timed out.
+
+### Other improvements
+
+- When a reply stops early, because it reached the token limit or the maximum
+  number of model requests, or because the agent refused to continue, the chat
+  now tells you why.
+- The OpenCode agent now also works with OpenCode 2.
+- You can now install `jupyter-ai-lite` 0.22 together with Jupyter AI.
+  Jupyternaut in the browser then shows in the persona picker of each chat, next
+  to the agents on the server.
+
+### Bug fixes
+
+- An agent slash command, such as `/compact`, now works as the first message of
+  a chat.
+- When you open an agent chat again after you restart JupyterLab, the agent no
+  longer posts parts of the earlier conversation again as new messages.
+- The Claude agent now shows the real error message when an error is not about
+  sign-in. Before, some errors showed as a sign-in problem.
+- When you refer to "cell 3", the agent now finds the third cell. The tool that
+  finds a cell from its number now counts from 1, as JupyterLab does.
+- With Jupyter Collaboration 5, opening a chat no longer changes the times of
+  its old messages.
+
+### New documentation
+
+The documentation now starts from what you want to do, and covers the three ways
+to use AI in Jupyter: a coding agent in your terminal, the agent chat in
+JupyterLab, and Jupyternaut in the browser. New pages explain
+[how the parts fit together](docs/source/users/concepts.md), how to
+[set up JupyterLab for a terminal agent](docs/source/users/terminal-agents/setup.md),
+which [other projects](docs/source/users/ecosystem.md) bring AI to Jupyter, and
+how to [add tools for agents](docs/source/developers/agent-tools.md). The new
+[About](docs/source/about.md) page explains how the project is run and who
+maintains it.
+
+![The landing page of the documentation asks what you want to accomplish, with six cards such as Debug a Notebook and Connect an Existing Agent.](docs/source/_static/changelog_assets/3.3-documentation.webp)
+
+### Requirements and compatibility
+
+- Jupyter AI now requires Python 3.11 or later.
+- The `rtc` extra now also accepts Jupyter Collaboration 5.
+- The `jupyternaut` extra now requires Jupyternaut 0.1.0 or later.
+- The ACP adapters for Claude and Codex have new npm package names:
+  `@agentclientprotocol/claude-agent-acp` and `@agentclientprotocol/codex-acp`.
+  Existing installs continue to work. Install from the new names to get
+  updates.
+- The plugin IDs of Jupyter Chat now use kebab-case, for example
+  `jupyterlab-chat-extension:input-toolbar-factory` instead of
+  `jupyterlab-chat-extension:inputToolbarFactory`. If you disable chat plugins,
+  update their IDs.
+- After you upgrade, reload the open JupyterLab tabs. In a tab that still runs
+  the old version, an agent gets an error when a command takes more than 2
+  seconds, although the command continues to run.
+- In chats that you made with Jupyter AI 3.2 or earlier, the tool calls of the
+  agents no longer show. The text of the messages stays.
+
+### For administrators
+
+- To hide agent controls from the chat input toolbar, such as the mode or the
+  effort level, set `hidden_config_options` in `jupyter_server_config.py`:
+
+  ```python
+  c.BaseAcpPersona.hidden_config_options = ["mode", "thought_level"]
+  ```
+
+  The
+  [ACP client documentation](https://github.com/jupyter-ai-contrib/jupyter-ai-acp-client#hide-options-from-the-chat-input-toolbar)
+  lists the categories, explains how to find the option IDs of an agent, and
+  how to hide a control for one agent only.
+- `c.CommandsToolkit.command_timeout` and `c.CommandsToolkit.ack_timeout` set
+  how long agent tools wait for JupyterLab in the browser.
+
+### For extension developers
+
+The chat input toolbar API of Jupyter Chat 0.26:
+
+- `addItem(name, { createWidget, position, pinned })`: add an item to the
+  toolbar. Items that are not `pinned` move into the More commands menu when
+  the chat is narrow.
+- `removeItem(name)`: remove an item from the toolbar.
+- `InputToolbarRegistry.createReactToolbarItem(Component)`: make a toolbar item
+  from a React component.
+
+The `items` map replaces `getItems()`, and `createWidget` replaces the
+`element` property of an item, which is deprecated. The CSS class
+`.jp-chat-input-toolbar` is now `.jp-chat-input-reactive-toolbar`.
+
+A persona that needs sign-in now declares its check with
+`PersonaAuthSpec(check_auth_fn=...)`, passed as `auth_spec` to
+`BasePersona.__init__()`. Its `prepare()` calls `await self.auth.assert_auth()`,
+and it implements:
+
+- `handle_message_no_auth(message)`: tell the user how to sign in, then call
+  `self.auth.start_poll()`.
+- `handle_auth()`: continue the pending request after the user signs in.
+
+`PersonaAuthManager` no longer accepts `check_auth_fn`. A persona that sets
+`self.auth = PersonaAuthManager(parent=self, check_auth_fn=...)` now ignores its
+check and treats the user as signed in. Pass `auth_spec` instead.
+
+Extensions can also add FastMCP middleware to the Jupyter MCP server, with
+`c.MCPExtensionApp.mcp_middleware` or the `jupyter_server_mcp.middleware` entry
+point group.
+
 <!-- <START NEW CHANGELOG ENTRY> -->
 
 ## 3.2.0
@@ -346,7 +549,7 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 
 @andrii-i ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Aandrii-i+updated%3A2026-04-01..2026-06-30&type=Issues)) | @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-04-01..2026-06-30&type=Issues)) | @fperez ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Afperez+updated%3A2026-04-01..2026-06-30&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajtpio+updated%3A2026-04-01..2026-06-30&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Akrassowski+updated%3A2026-04-01..2026-06-30&type=Issues)) | @mfisher87 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Amfisher87+updated%3A2026-04-01..2026-06-30&type=Issues)) | @peytondmurray ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Apeytondmurray+updated%3A2026-04-01..2026-06-30&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-04-01..2026-06-30&type=Issues)) | @Yann-P ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AYann-P+updated%3A2026-04-01..2026-06-30&type=Issues)) | @Zsailer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AZsailer+updated%3A2026-04-01..2026-06-30&type=Issues))
 
-# v3.0.0
+## 3.0.0
 
 🎉 **Jupyter AI v3.0.0 is finally here!** 🎉
 
@@ -405,7 +608,7 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 
 @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-03-25..2026-03-25&type=Issues)) | @Zsailer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AZsailer+updated%3A2026-03-25..2026-03-25&type=Issues))
 
-# 3.0.0rc0
+## 3.0.0rc0
 
 We're excited to share the first release candidate for Jupyter AI v3.0. This release introduces support for:
 
@@ -414,7 +617,7 @@ We're excited to share the first release candidate for Jupyter AI v3.0. This rel
 - A default set of JupyterLab tools for ACP agents (via `jupyter_server_mcp` and `jupyter_ai_tools`), and
 - Support for custom MCP servers in `.jupyter/mcp_settings.json`, allowing you to infinitely extend the capabilities of your agents in JupyterLab.
 
-## Getting started
+### Getting started
 
 Install the Jupyter AI RC pre-release via:
 
@@ -424,7 +627,7 @@ pip install jupyter-ai==3.0.0rc0
 
 To add an agent, follow the [installation instructions](https://github.com/jupyter-ai-contrib/jupyter-ai-acp-client) for the ACP agent you wish to use with Jupyter AI. We're working on improving this process to be more well-documented and automatic.
 
-## New features
+### New features
 
 - **Agent support via ACP**: By using ACP, we are able to provide access to every frontier agent. The v3.0 official release will support the following agents out of the box: Claude, Codex, Gemini, Goose, Kiro, Mistral Vibe, and OpenCode. Agents are automatically enabled when their required dependencies are installed.
 - **[ACP] Real-time chat UI**: Live-streaming agent responses with tool call status, reasoning traces, execution plans, and inline diff views for file edits.
@@ -433,45 +636,45 @@ To add an agent, follow the [installation instructions](https://github.com/jupyt
 - **MCP server integration**: MCP servers can now be defined in `.jupyter/mcp_settings.json`. You can use this to add custom MCP servers for domain-specific tools, resources, and prompts. These will be picked up by ACP agents automatically.
 - **New Jupyter MCP server**: `jupyter_server_mcp` lets agents update files and execute notebooks directly in your JupyterLab session. ACP agents have access to these tools automatically (and request permission before using them, of course).
 
-## What happened to Jupyternaut?
+### What happened to Jupyternaut?
 
 The `jupyter_ai_jupyternaut` package still exists but is no longer a required dependency. Its real-time notebook editing capabilities have been migrated into a new `jupyter_ai_tools` package, and are made available to all other ACP agents through `jupyter_server_mcp`.
 
 You can still install Jupyternaut by running `pip install 'jupyter-ai[jupyternaut]==3.0.0rc0'`.
 
-## What happened to AI magic commands?
+### What happened to AI magic commands?
 
 The magic commands now live in a new `jupyter-ai-magic-commands` package. Since AI agents are now capable of editing notebooks directly, we believe this is no longer necessary in the default experience. Keeping this package optional drastically reduces the number of dependencies required by Jupyter AI.
 
 You can still install Jupyternaut by running `pip install 'jupyter-ai[magics]==3.0.0rc0'`.
 
-## Why ACP?
+### Why ACP?
 
 Rather than building and maintaining our own agent, Jupyter AI v3.0 focuses on integration. ACP is the open standard that connects coding agents to editors — the same way LSP standardized language server integration. By adopting it, JupyterLab joins Zed, JetBrains, VS Code, and neovim as a first-class ACP client, giving users access to the full ecosystem of ACP-compatible agents.
 
 For the full background, see [the v3.0 release plan](https://github.com/jupyterlab/jupyter-ai/issues/1531).
 
-## Future direction
+### Future direction
 
 As we move towards the v3.0 official release, we will continue to iron out bugs we find during testing. We will also contribute substantial user, developer, and contributor documentation ahead of the v3.0 official release.
 
-## Changelog
+### Changelog
 
 ([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.0.0b9...2916120fb00218eb3b3fdff94fe3d34abadcdaff))
 
-### Enhancements made
+#### Enhancements made
 
 - Introduce ACP and MCP support, finalize package list [#1537](https://github.com/jupyterlab/jupyter-ai/pull/1537) ([@dlqqq](https://github.com/dlqqq), [@Zsailer](https://github.com/Zsailer), [@krassowski](https://github.com/krassowski))
 
-### Maintenance and upkeep improvements
+#### Maintenance and upkeep improvements
 
 - Update release workflows [#1540](https://github.com/jupyterlab/jupyter-ai/pull/1540) ([@dlqqq](https://github.com/dlqqq))
 
-### Documentation improvements
+#### Documentation improvements
 
 - Add user and contributor docs for v3 [#1510](https://github.com/jupyterlab/jupyter-ai/pull/1510) ([@srdas](https://github.com/srdas), [@dlqqq](https://github.com/dlqqq))
 
-### Contributors to this release
+#### Contributors to this release
 
 The following people contributed discussions, new ideas, code and documentation contributions, and review.
 See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
