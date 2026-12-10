@@ -10,9 +10,10 @@ that submodule.
 
 Why floors, per submodule
 -------------------------
-``jupyter-ai``'s ``pyproject.toml`` declares a minimum version *floor*
-(``>=X``) for each subpackage. Bumping a floor between releases is exactly what
-"ships new subpackage code in this jupyter-ai release" means, so the release
+The ``pyproject.toml`` files of ``jupyter-ai`` and ``jupyter-ai-core`` declare a
+minimum version *floor* (``>=X``) for each subpackage. Bumping a floor between
+releases is exactly what "ships new subpackage code in this jupyter-ai release"
+means, so the release
 notes for a subpackage are the PRs between its floor at the previous release and
 its floor at this release:
 
@@ -33,8 +34,10 @@ drop PRs that shipped on the main line. In the common in-line case the merge-bas
 and the contributors list match the releaser exactly — no hand-rolled variant.
 
 The new version's floors are read from the **working-tree** ``pyproject.toml``
-(Step 0 runs before the release is tagged, once the floors have been bumped);
-the previous version's floors are read from ``git show <prev_tag>:pyproject.toml``.
+files (Step 0 runs before the release is tagged, once the floors have been
+bumped); the previous version's floors are read from the same files with
+``git show <prev_tag>:<path>``, or from the root ``pyproject.toml`` for tags from
+before the packages moved to ``python/``.
 
 Which repos are covered
 -----------------------
@@ -44,8 +47,6 @@ docs we don't aggregate has no reason to be in it — but its PRs still belong i
 the release notes. ``EXTRA_CHANGELOG_REPOS`` covers exactly that case, keeping
 changelog coverage independent of doc aggregation.
 """
-
-from __future__ import annotations
 
 import argparse
 import datetime
@@ -62,7 +63,9 @@ from packaging.version import InvalidVersion, Version
 # definition of how a package floor maps to a git tag, shared with the
 # docs-submodule pinning tooling so the two can't drift.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _submodule_versions import (  # noqa: E402
+from _submodule_versions import (
+    LEGACY_PYPROJECT_PATH,
+    PYPROJECT_PATHS,
     _norm,
     default_branch,
     list_tags,
@@ -73,7 +76,7 @@ from _submodule_versions import (  # noqa: E402
 )
 
 # Jupyter Releaser's changelog builder — reused wholesale for PR aggregation.
-from jupyter_releaser import changelog  # noqa: E402
+from jupyter_releaser import changelog
 
 # The page is split into auto-generated regions and a contributor-owned region.
 # Each auto region is wrapped in AUTO markers; on a re-run only those regions are
@@ -92,6 +95,8 @@ EXTRA_CHANGELOG_REPOS = {
     # Lives under jupyterlab/, not jupyter-ai-contrib/, and its developer docs
     # are published on its own site rather than aggregated here.
     "jupyterlab_chat": "jupyterlab/jupyter-chat",
+    # Lives under jupyter-ai-contrib/, but does not aggregate docs into this site.
+    "jupyter_live_content": "jupyter-ai-contrib/jupyter-live-content",
 }
 
 AUTO_BEGIN = "<!-- BEGIN AUTO-GENERATED (do not edit; regenerated on each run) -->"
@@ -233,6 +238,21 @@ def previous_release_tag(repo_root: str, version: str, branch: str) -> str | Non
 def show_file_at(repo_root: str, ref: str, path: str) -> str:
     """Return the contents of ``path`` as of git ``ref``."""
     return git(repo_root, "show", f"{ref}:{path}")
+
+
+def pyproject_texts_at(repo_root: str, ref: str) -> list[str]:
+    """Return the packages' ``pyproject.toml`` texts as of git ``ref``.
+
+    Falls back to the root ``pyproject.toml`` for refs from before the packages
+    moved to ``python/``.
+    """
+    texts = []
+    for path in PYPROJECT_PATHS:
+        try:
+            texts.append(show_file_at(repo_root, ref, path))
+        except subprocess.CalledProcessError:
+            continue
+    return texts or [show_file_at(repo_root, ref, LEGACY_PYPROJECT_PATH)]
 
 
 def window_start(org_repo: str, prev_tag: str, new_tag: str, auth: str | None) -> str:
@@ -384,7 +404,7 @@ def build_page(
     version: str,
     repo_root: str,
     manifest_path: str,
-    pyproject_path: str,
+    pyproject_paths: list[str],
     target_branch: str,
     auth: str | None,
     published_date: str,
@@ -410,10 +430,12 @@ def build_page(
     # submodule later needs no change here.
     repos: dict[str, str] = {**EXTRA_CHANGELOG_REPOS, **manifest}
 
-    with open(pyproject_path, encoding="utf-8") as f:
-        pyproject_text = f.read()
-    new_floors = load_floors_from_text(pyproject_text)
-    optional = optional_only_names(pyproject_text)
+    pyproject_texts = []
+    for path in pyproject_paths:
+        with open(path, encoding="utf-8") as f:
+            pyproject_texts.append(f.read())
+    new_floors = load_floors_from_text(*pyproject_texts)
+    optional = optional_only_names(*pyproject_texts)
 
     prev_tag = previous_release_tag(repo_root, version, target_branch)
     if prev_tag is None:
@@ -425,9 +447,7 @@ def build_page(
         prev_floors: dict[str, str] = {}
     else:
         log(f"Previous release on '{target_branch}': {prev_tag}")
-        prev_floors = load_floors_from_text(
-            show_file_at(repo_root, prev_tag, "pyproject.toml")
-        )
+        prev_floors = load_floors_from_text(*pyproject_texts_at(repo_root, prev_tag))
 
     sections: list[str] = []
     unchanged: list[str] = []
@@ -441,7 +461,8 @@ def build_page(
         new_floor = new_floors.get(key)
         if new_floor is None:
             log(
-                f"warning: {pypi_name} not a dependency floor in {pyproject_path}; skipping"
+                f"warning: {pypi_name} not a dependency floor in "
+                f"{', '.join(pyproject_paths)}; skipping"
             )
             skipped.append(repo)
             continue
@@ -541,7 +562,7 @@ def build_page(
         "## Full changelog\n\n" + demote_headings("\n\n".join(body))
     )
 
-    return "\n\n".join([header_auto, summary_region, changelog_auto]).strip() + "\n"
+    return f"{header_auto}\n\n{summary_region}\n\n{changelog_auto}".strip() + "\n"
 
 
 TOCTREE_RE = re.compile(
@@ -570,11 +591,7 @@ def update_index_toctree(index_path: str, stem: str) -> None:
     entries: list[str] = []
     for line in lines:
         stripped = line.strip()
-        if (
-            not stripped
-            or stripped.startswith("```{toctree}")
-            or stripped.startswith(":")
-        ):
+        if not stripped or stripped.startswith(("```{toctree}", ":")):
             head.append(line)
         else:
             entries.append(stripped)
@@ -617,7 +634,11 @@ def main() -> int:
     )
     parser.add_argument(
         "--pyproject",
-        help="path to pyproject.toml (default: <repo-root>/pyproject.toml)",
+        action="append",
+        help=(
+            "path to a package's pyproject.toml; repeat for several "
+            f"(default: {', '.join(PYPROJECT_PATHS)} under <repo-root>)"
+        ),
     )
     parser.add_argument(
         "--output-dir", help="releases dir (default: <repo-root>/docs/source/releases)"
@@ -638,7 +659,9 @@ def main() -> int:
 
     repo_root = os.path.abspath(args.repo_root)
     manifest = args.manifest or os.path.join(repo_root, "submodules", "manifest.json")
-    pyproject = args.pyproject or os.path.join(repo_root, "pyproject.toml")
+    pyprojects = args.pyproject or [
+        os.path.join(repo_root, path) for path in PYPROJECT_PATHS
+    ]
     output_dir = args.output_dir or os.path.join(
         repo_root, "docs", "source", "releases"
     )
@@ -663,7 +686,7 @@ def main() -> int:
         version,
         repo_root,
         manifest,
-        pyproject,
+        pyprojects,
         args.target_branch,
         auth,
         published_date,

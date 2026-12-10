@@ -4,7 +4,8 @@
 These docs are out of date and may not reflect the current behavior of Jupyternaut. See [jupyter-ai#1618](https://github.com/jupyterlab/jupyter-ai/issues/1618) for details and progress.
 :::
 
-Jupyternaut is a custom agent built for Jupyter AI.
+Jupyternaut is a custom agent built for Jupyter AI. It runs on the Jupyter
+server, as a persona in the {doc}`agent chat </users/chat/index>`.
 
 It should be considered *experimental*. It can be installed optionally via:
 
@@ -18,11 +19,17 @@ or:
 pip install jupyter-ai-jupyternaut
 ```
 
+:::{note}
+This page covers the Jupyternaut persona of the agent chat, from the
+`jupyter-ai-jupyternaut` package. For the Jupyternaut that runs in the
+browser, see {doc}`/users/browser/index`.
+:::
+
 ## Optional features
 
-The core package enables Jupyternaut's chat and notebook tools, and keeps
-conversation memory in memory. Persistent conversation memory is available as an
-optional extra on the `jupyter-ai-jupyternaut` package:
+Without extras, the `jupyter-ai-jupyternaut` package enables Jupyternaut's
+chat and notebook tools, and keeps conversation memory in memory. Persistent
+conversation memory is available as an optional extra:
 
 :::{note}
 These optional extras are new in `jupyter-ai-jupyternaut` 0.0.12. This is a
@@ -56,13 +63,13 @@ Settings`, where you can see the models by typing in a search string.
 
 The LiteLLM interface does not show _all_ available models and you can see the [full list of providers and models](https://docs.litellm.ai/docs/providers) online.
 
-Each model that is added to the Custom models list will appear at the top of the model picker as shown here: 
+Each model that is added to the Custom models list will appear at the top of the model picker as shown here:
 
 <img src="../../_static/jupyternaut-model-picker.png"
     alt="Chat model picker"
     class="screenshot" />
 
-This ability to pick a custom model in Jupyternaut from a set of custom models instantiated by the user makes Jupyternaut multi-model. This means you can use multiple different AI models simultaneously within the  Jupyternaut persona in the same chat thread.  
+This ability to pick a custom model in Jupyternaut from a set of custom models instantiated by the user makes Jupyternaut multi-model. This means you can use multiple different AI models simultaneously within the  Jupyternaut persona in the same chat thread.
 
 To use Jupyter AI with a particular provider, you must set its API key (or other credentials) in the Jupyternaut settings, as needed. The names of the API keys are available from the LiteLLM documentation for each provider.
 
@@ -77,13 +84,13 @@ After saving the key, the model will be available for use in the chat interface.
     class="screenshot" />
 
 
-In the same interface it is also possible to set model parameters. This is a new feature in v3. See the `+ Add Parameter` button in the screenshots above. 
+In the same interface it is also possible to set model parameters. This is a new feature in v3. See the `+ Add Parameter` button in the screenshots above.
 
 <img src="../../_static/jupyternaut-settings-model-parameters.png"
     alt="Chat settings interface with Juptyter Lab"
     class="screenshot" />
 
-Thus each Jupyternaut custom model will be able to be parameterized as needed. Users can name these custom models in any way they wish to conform to their internal naming conventions, as needed. 
+Thus each Jupyternaut custom model will be able to be parameterized as needed. Users can name these custom models in any way they wish to conform to their internal naming conventions, as needed.
 
 Here are some examples of additional packages that may be installed as needed:
 
@@ -111,6 +118,7 @@ Jupyternaut enables use of language models accessible through [OpenRouter](https
 
 Likewise, for many models, you may directly choose the OpenAI provider in Jupyter AI instead of OpenRouter in the same way. In the `Chat model` area in `Jupyternaut settings` choose `openai/` to see all the models from this provider.
 
+(jupyternaut-ollama)=
 ### Ollama usage
 
 To get started, follow the instructions on the [Ollama website](https://ollama.com/) to set up `ollama` and download the models locally. To select a model, enter the model name in the settings panel, for example `deepseek-coder-v2`. You can see all locally available models with `ollama list` in any terminal.

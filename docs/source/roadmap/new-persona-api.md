@@ -1,7 +1,7 @@
 # New Persona API
 
 :::{note}
-This proposal has been accepted but is not yet scheduled for release. `3.x` indicates the minor release it will ship in once scheduled. Please join the discussion on [this GitHub issue](https://github.com/jupyterlab/jupyter-ai/issues/1571)!
+This proposal has been deferred. For history, see [this GitHub issue](https://github.com/jupyterlab/jupyter-ai/issues/1571).
 :::
 
 ## Context
@@ -202,6 +202,7 @@ possible: a persona definition simply names the engine it wants.
 ```python
 from pydantic import BaseModel
 
+
 class PersonaEngine(ABC, LoggingConfigurable):
     """The swappable implementation layer behind a persona."""
 
@@ -394,17 +395,18 @@ in practice.
 
 ```python
 from pydantic import BaseModel
-from typing import Optional
 
 
 class PersonaModel(BaseModel):
     """Defines which LLM a persona uses."""
+
     model_id: str
-    model_url: Optional[str] = None
+    model_url: str | None = None
 
 
 class PersonaContext(BaseModel):
     """Defines the context available to a persona."""
+
     system_prompt: str | None
     mcp_servers: list[McpServerStdio | McpServerHttp] = []
     skills_paths: list[str] = []
@@ -412,6 +414,7 @@ class PersonaContext(BaseModel):
 
 class PersonaIdentity(BaseModel):
     """Defines how a persona appears in the chat."""
+
     name: str
     avatar: str | None = None
     description: str | None = None

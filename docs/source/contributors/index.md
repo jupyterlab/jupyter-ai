@@ -19,7 +19,10 @@ In v3, Jupyter AI is no longer a monorepo. The various components of Jupyter AI
 now live as separate repos under the
 [`jupyter-ai-contrib`](https://github.com/jupyter-ai-contrib) GitHub org.
 `jupyter-ai` is now a metapackage that distributes a stable working set of these
-components with some default configuration, and is mostly empty on its own.
+components with some default configuration, and is mostly empty on its own. It
+builds on `jupyter-ai-core`, a smaller metapackage with JupyterLab and the
+components that terminal coding agents need. Both packages live in the
+`jupyter-ai` repository, under `python/`, and are released together.
 
 The following repositories are stable, i.e., this means the repos are, or are quickly becoming, stable and ready for production use.
 
@@ -32,7 +35,7 @@ The following repositories are stable, i.e., this means the repos are, or are qu
 - [jupyter-server-documents](https://github.com/jupyter-ai-contrib/jupyter-server-documents) - Server side document handling with improved output handling and kernel management/status.
 - [jupyter-server-mcp](https://github.com/jupyter-ai-contrib/jupyter-server-mcp) - An MCP interface/extension for Jupyter Server
 - [jupyterlab-diff](https://github.com/jupyter-ai-contrib/jupyterlab-diff) - JupyterLab commands to show cell and file diffs
-- [jupyter-ai-magic-commands](https://github.com/jupyter-ai-contrib/jupyter-ai-chat-commands) - The code for handling the `%ai` and `%%ai` magic commands in Jupyter notebooks.
+- [jupyter-ai-magic-commands](https://github.com/jupyter-ai-contrib/jupyter-ai-magic-commands) - The code for handling the `%ai` and `%%ai` magic commands in Jupyter notebooks.
 - [jupyter-ai-acp-client](https://github.com/jupyter-ai-contrib/jupyter-ai-acp-client) - A client implementation of the Agent Client Protocol (ACP) as well as helper classes for other developers to use when custom AI personas wrapping ACP agents.
 - [jupyterlab-commands-toolkit](https://github.com/jupyter-ai-contrib/jupyterlab-commands-toolkit) - JupyterLab commands as an AI Toolkit
 
@@ -48,7 +51,6 @@ These repositories are experimental and under active development:
 - [jupyterlab-magic-wand](https://github.com/jupyter-ai-contrib/jupyterlab-magic-wand) - An in-cell AI assistant for JupyterLab notebooks
 - [jupyterlab-notebook-awareness](https://github.com/jupyter-ai-contrib/jupyterlab-notebook-awareness) - Track current notebook and active cell in JupyterLab's awareness
 - [jupyterlab-ai-commands](https://github.com/jupyter-ai-contrib/jupyterlab-ai-commands) - A set of JupyterLab commands for use with AI agents
-- [jupyterlab-ai-commands](https://github.com/jupyter-ai-contrib/jupyterlab-ai-commands) - A set of commands for AI in JupyterLab.
 
 New experimental submodules are added frequently (the list above is not exhaustive), and the current set may be accessed at: https://github.com/orgs/jupyter-ai-contrib/repositories.
 
@@ -298,11 +300,11 @@ yet. See `jupyter-ai-persona-manager` for a complete example.
     these pins daily (and on demand) and commits straight to `main`, so a
     subpackage's newest docs appear on `latest` without waiting for a release.
   - On a **release tag** (the `stable` docs), each submodule is frozen to the
-    **released tag matching that package's version range** in `pyproject.toml`
-    (pip / PEP 440 semantics), so a release captures a coherent snapshot. This
-    freeze runs automatically during `jupyter-releaser`'s prep step, via the
-    `after-bump-version` hook (`scripts/freeze-doc-submodules.sh`), and lands in
-    the release commit.
+    **released tag matching that package's version range** in
+    `python/*/pyproject.toml` (pip / PEP 440 semantics), so a release captures a
+    coherent snapshot. This freeze runs automatically during
+    `jupyter-releaser`'s prep step, via the `after-bump-version` hook
+    (`scripts/freeze-doc-submodules.sh`), and lands in the release commit.
 
   Both paths share one script, `scripts/update-doc-submodules.sh` (`--mode main`
   vs `--mode release`). Read the Docs is configured to serve **`stable`** — the
