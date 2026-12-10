@@ -137,12 +137,22 @@ OpenCode, will also require you to select an LLM before usage.
 
 ```
 
+```{tab} Pi
+
+    pi
+    # then type /login
+
+```
+
 ````
 
 For GitHub Copilot, you can also set `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or
 `GITHUB_TOKEN` before starting JupyterLab instead of running `copilot login`.
 For Mistral Vibe, you can also set `MISTRAL_API_KEY` before starting JupyterLab
 instead of running `vibe --setup`.
+For Pi, you can also set the API key of your provider, for example
+`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, before starting JupyterLab instead of
+using `/login`.
 
 If the error persists after logging in, check the server logs and
 [open an issue](https://github.com/jupyterlab/jupyter-ai/issues/new/choose) on
