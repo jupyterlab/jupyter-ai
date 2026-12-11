@@ -1,4 +1,4 @@
-__version__ = "3.3.0rc0"
+__version__ = "3.3.0"
 
 DEFAULT_JUPYTER_SERVER_MCP_TOOLS = [
     # notebook toolkit
