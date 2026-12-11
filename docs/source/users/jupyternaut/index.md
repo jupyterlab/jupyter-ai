@@ -118,6 +118,14 @@ Jupyternaut enables use of language models accessible through [OpenRouter](https
 
 Likewise, for many models, you may directly choose the OpenAI provider in Jupyter AI instead of OpenRouter in the same way. In the `Chat model` area in `Jupyternaut settings` choose `openai/` to see all the models from this provider.
 
+When using another OpenAI-compatible hosted endpoint, follow the provider's documentation for the
+base URL. If its Chat Completions API is mounted under `/v1`, enter the `/v1` root, for example
+`https://HOST/v1`, rather than appending `/chat/completions`. The exact path depends on the host.
+
+Do not select an embedding model on a host that only supports Chat Completions. Either leave the
+embedding model unset or configure an embedding model from a provider that supports its embeddings
+API. This is particularly important when using `/learn` or retrieval-augmented generation.
+
 (jupyternaut-ollama)=
 ### Ollama usage
 
