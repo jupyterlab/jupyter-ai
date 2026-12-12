@@ -29,6 +29,11 @@ version_cmd = "python \"$(git rev-parse --show-toplevel)/scripts/bump_version.py
 # scripts/freeze-doc-submodules.sh.
 after-bump-version = ["bash scripts/freeze-doc-submodules.sh"]
 
+# After "Step 1: Prep Release" builds the changelog entry, insert the standard
+# release-notes preamble under the version heading, pointing readers to the
+# full notes on the docs site. See scripts/after_build_changelog.py.
+after-build-changelog = ["python scripts/after_build_changelog.py"]
+
 [tool.ruff.lint]
 ignore = [
   "BLE001",  # Do not catch blind exception: `Exception`
