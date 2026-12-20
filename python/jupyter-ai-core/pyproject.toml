@@ -27,9 +27,9 @@ dynamic = ["version"]
 
 dependencies = [
   "jupyterlab>=4.0.0,<5",
-  "jupyter_server_mcp>=0.3.0,<0.4.0",
-  "jupyterlab_commands_toolkit>=0.2.0,<0.3.0",
-  "jupyter_live_content>=0.1.1,<0.2.0",
+  "jupyter_server_mcp>=0.4.1,<0.5.0",
+  "jupyterlab_commands_toolkit>=0.3.1,<0.4.0",
+  "jupyter_live_content>=0.1.2,<0.2.0",
 ]
 
 [project.urls]
@@ -39,7 +39,3 @@ Tracker = "https://github.com/jupyterlab/jupyter-ai/issues"
 
 [tool.hatch.version]
 path = "jupyter_ai_core/__init__.py"
-
-[tool.hatch.build.targets.wheel.shared-data]
-"jupyter-config/jupyter_server_config.d" = "etc/jupyter/jupyter_server_config.d"
-"jupyter-config/labconfig" = "etc/jupyter/labconfig"
