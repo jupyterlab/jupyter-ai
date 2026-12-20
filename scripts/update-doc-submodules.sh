@@ -87,7 +87,7 @@ while IFS=$'\t' read -r path url ref kind; do
     fi
     # The fetch we just ran is the only thing allowed to decide what gets
     # pinned, so resolve FETCH_HEAD now rather than trusting the symbolic name.
-    checkout_ref="$(git -C "$path" rev-parse --verify FETCH_HEAD^{commit})"
+    checkout_ref="$(git -C "$path" rev-parse --verify "FETCH_HEAD^{commit}")"
   fi
   git -C "$path" checkout --quiet --detach "$checkout_ref"
 
