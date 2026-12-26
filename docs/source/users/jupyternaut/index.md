@@ -114,9 +114,30 @@ For details on enabling model access in your AWS account, using cross-region inf
 
 ### OpenRouter and OpenAI Interface Usage
 
-Jupyternaut enables use of language models accessible through [OpenRouter](https://openrouter.ai)'s unified interface. Examples of models that may be accessed via OpenRouter are: [Deepseek](https://openrouter.ai/deepseek/deepseek-chat), [Qwen](https://openrouter.ai/qwen/), [Mistral](https://openrouter.ai/mistralai/), etc. OpenRouter enables usage of any model conforming to the OpenAI API. In the `Chat model` area in `Jupyternaut settings` choose `openrouter/` to see all the models from this provider.
+Jupyternaut can use chat models available through [OpenRouter](https://openrouter.ai).
+It connects to OpenRouter through LiteLLM; there is no separate OpenRouter
+provider selector in Jupyternaut settings. To configure a model in the
+server-side Jupyternaut persona:
 
-Likewise, for many models, you may directly choose the OpenAI provider in Jupyter AI instead of OpenRouter in the same way. In the `Chat model` area in `Jupyternaut settings` choose `openai/` to see all the models from this provider.
+1. In a chat with Jupyternaut, open **Jupyternaut settings** from the chat
+   toolbar (or the Settings menu).
+2. Under **Secrets and API keys**, select **Add secret** and add
+   `OPENROUTER_API_KEY` with your OpenRouter key. Do not put the key in a
+   notebook or commit your workspace's `.env` file to version control.
+3. Choose a chat model from the [OpenRouter model catalog](https://openrouter.ai/models).
+   If the model is not already in the chat's model picker, select
+   **Add a custom model** under **Custom models**. Enter a descriptive
+   model name and the **Model ID (LiteLLM)** in the form
+   `openrouter/<publisher>/<model>`, preserving any suffix such as `:free`.
+   See [LiteLLM's OpenRouter documentation](https://docs.litellm.ai/docs/providers/openrouter).
+4. Select **Save custom models**, return to the chat, and choose the custom
+   model by its name in the model picker. Saved custom models appear above
+   the LiteLLM catalog. Send a short test message.
+
+The catalog in Jupyternaut is not a live list of every OpenRouter model.
+Model availability, pricing, and any free-tier limits are determined by
+OpenRouter. For direct OpenAI usage, follow the same custom-model workflow
+with an `openai/` model ID and the `OPENAI_API_KEY` secret.
 
 (jupyternaut-ollama)=
 ### Ollama usage
