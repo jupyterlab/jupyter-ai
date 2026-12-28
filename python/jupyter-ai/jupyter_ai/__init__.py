@@ -1,4 +1,4 @@
-__version__ = "3.1.2"
+__version__ = "3.3.0"
 
 DEFAULT_JUPYTER_SERVER_MCP_TOOLS = [
     # notebook toolkit
@@ -13,7 +13,6 @@ DEFAULT_JUPYTER_SERVER_MCP_TOOLS = [
     "jupyter_ai_tools.toolkits.notebook:get_cell_id_from_index",
     "jupyter_ai_tools.toolkits.notebook:get_active_notebook",
     "jupyter_ai_tools.toolkits.notebook:get_active_cell_id",
-    "jupyter_ai_tools.toolkits.notebook:get_open_documents",
     "jupyter_ai_tools.toolkits.notebook:create_notebook",
     # jupyterlab toolkit
     "jupyter_ai_tools.toolkits.jupyterlab:open_file",

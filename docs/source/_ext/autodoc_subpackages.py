@@ -32,14 +32,12 @@ On Read the Docs that means installing the subpackages; locally the workbench
 dev-installs them.
 """
 
-from __future__ import annotations
-
 import importlib
 import inspect
 import json
 import os
 import subprocess
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 from docutils import nodes
@@ -93,7 +91,7 @@ def _module_to_repo(submodules_root_str: str) -> dict[str, str]:
     return {pypi_name: org_repo for pypi_name, org_repo in manifest.items()}
 
 
-@lru_cache(maxsize=None)
+@cache
 def _revision_for(repo_dir: str, top_module: str) -> str:
     """Resolve a stable git ref to pin source links to, for ``top_module``.
 
@@ -217,10 +215,22 @@ def _inject_contract_badge(app, what, name, obj, options, lines):
 # keys are the ``.label`` values a subpackage's contract levels expose.
 _CONTRACT_GROUPS = [
     ("Required", "**MUST** be implemented — the class is abstract without these."),
-    ("Recommended", "**SHOULD** be implemented — a default exists, but most personas override these."),
-    ("Optional", "**MAY** be implemented — a safe default covers personas that don't need these."),
-    ("Available to subclasses", "Provided by the base class for a persona to **call** from inside itself; may be overridden."),
-    ("Available to consumers", "Provided by the base class for **consumers** (e.g. the ``PersonaManager``) to call on a persona; generally not overridden."),
+    (
+        "Recommended",
+        "**SHOULD** be implemented — a default exists, but most personas override these.",
+    ),
+    (
+        "Optional",
+        "**MAY** be implemented — a safe default covers personas that don't need these.",
+    ),
+    (
+        "Available to subclasses",
+        "Provided by the base class for a persona to **call** from inside itself; may be overridden.",
+    ),
+    (
+        "Available to consumers",
+        "Provided by the base class for **consumers** (e.g. the ``PersonaManager``) to call on a persona; generally not overridden.",
+    ),
 ]
 
 

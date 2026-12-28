@@ -1,74 +1,24 @@
+# Root of the jupyter-ai monorepo. It is not a published package: it gives
+# Jupyter Releaser the release version and its configuration. The packages live
+# under python/ and are released together, with the same version.
+
 [build-system]
-requires = ["hatchling>=1.4.0"]
+requires = ["hatchling>=1.5.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "jupyter_ai"
+name = "jupyter_ai_root"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.9"
-description = "A set of extensions providing agentic AI in JupyterLab"
-authors = [{ name = "Project Jupyter", email = "jupyter@googlegroups.com" }]
-keywords = ["jupyter", "jupyterlab", "jupyterlab-extension", "jupyter-ai"]
-classifiers = [
-  "Framework :: Jupyter",
-  "Framework :: Jupyter :: JupyterLab",
-  "Framework :: Jupyter :: JupyterLab :: 4",
-  "Framework :: Jupyter :: JupyterLab :: Extensions",
-  "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
-  "License :: OSI Approved :: BSD License",
-  "Programming Language :: Python",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-]
 dynamic = ["version"]
 
-dependencies = [
-  "jupyterlab_chat>=0.23.1,<0.24.0",
-  "jupyter_server_documents>=0.3.2,<0.4.0",
-  "jupyter_ai_router>=0.0.6,<0.1.0",
-  "jupyter_ai_persona_manager>=0.1.2,<0.2.0",
-  "jupyter_ai_chat_commands>=0.0.4,<0.1.0",
-  "jupyter_ai_acp_client>=0.2.1,<0.3.0",
-  "jupyter_server_mcp>=0.2.1,<0.4.0",
-  "jupyter_ai_tools>=0.6.1,<0.7.0",
-  "jupyterlab_notebook_awareness>=0.2.0,<0.3.0",
-  "jupyterlab_commands_toolkit>=0.1.6,<0.2.0",
-]
-
-[project.optional-dependencies]
-magics = ["jupyter_ai_litellm>=0.0.2,<0.1.0", "jupyter_ai_magic_commands>=0.0.4,<0.1.0"]
-jupyternaut = ["jupyter_ai_litellm>=0.0.2,<0.1.0", "jupyter_ai_jupyternaut>=0.1.0b0,<0.2.0"]
-# Everything needed to build the documentation (`sphinx-build docs/source`).
-# This is the single source of truth for docs dependencies, used by both Read
-# the Docs (see .readthedocs.yaml) and the docs CI workflow.
-docs = [
-  "sphinx",
-  "myst_parser",
-  "shibuya",
-  "sphinx-copybutton",
-  "sphinx-design",
-  "sphinx-tabs",
-  # Auto-generated subpackage API reference. autodoc/napoleon/linkcode are
-  # Sphinx core (no dep); autodoc_pydantic is third-party and renders the
-  # Pydantic model docs. See docs/source/_ext/autodoc_subpackages.py.
-  "autodoc_pydantic",
-]
-
-[project.urls]
-Documentation = "https://jupyter-ai.readthedocs.io/en/stable/"
-Source = "https://github.com/jupyterlab/jupyter-ai"
-Tracker = "https://github.com/jupyterlab/jupyter-ai/issues"
-
 [tool.hatch.version]
-path = "jupyter_ai/__init__.py"
+path = "python/jupyter-ai/jupyter_ai/__init__.py"
 
-[project.entry-points."jupyter_server_mcp.tools"]
-jupyter_ai = "jupyter_ai:DEFAULT_JUPYTER_SERVER_MCP_TOOLS"
+[tool.jupyter-releaser.options]
+python_packages = ["python/jupyter-ai-core", "python/jupyter-ai"]
+# Runs once per package, and from the root for a post-release bump.
+version_cmd = "python \"$(git rev-parse --show-toplevel)/scripts/bump_version.py\""
 
 [tool.jupyter-releaser.hooks]
 # During "Step 1: Prep Release", after the version is bumped and before the
@@ -78,3 +28,11 @@ jupyter_ai = "jupyter_ai:DEFAULT_JUPYTER_SERVER_MCP_TOOLS"
 # site); the release tag captures a frozen snapshot for the `stable` site. See
 # scripts/freeze-doc-submodules.sh.
 after-bump-version = ["bash scripts/freeze-doc-submodules.sh"]
+
+[tool.ruff.lint]
+ignore = [
+  "BLE001",  # Do not catch blind exception: `Exception`
+  "PLW1510", # `subprocess.run` without explicit `check` argument
+  "S110",    # `try`-`except`-`pass` detected, consider logging the exception
+  "S112",    # `try`-`except`-`continue` detected, consider logging the exception
+]

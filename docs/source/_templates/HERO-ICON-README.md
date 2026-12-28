@@ -81,6 +81,11 @@ back to the same position in the middle copy (seamless).
   use in the hero. GitHub's current brand guidance treats the Copilot icon as a
   supporting mark rather than a standalone primary logo.
 
+- **Pi icon**: from pi.dev, stored locally at `_static/pi-icon.svg`. The three
+  colored paths are set to `currentColor`, and the SVG has explicit `100x100`
+  dimensions and a tighter `viewBox` (the source has wide margins) so it has
+  the same size as the other icons under the `brightness(0)` filter.
+
 ## Styling Notes
 
 - All icons use `filter:brightness(0)` to render as dark monochrome silhouettes.

@@ -2,6 +2,243 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 3.3.0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.2.0...97a8d7044b86bd5bc48e2c9d1a5e41539b747828))
+
+### Enhancements made
+
+- Add the `jupyter-ai-core` package [#1709](https://github.com/jupyterlab/jupyter-ai/pull/1709) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+
+### Bugs fixed
+
+- Update maintainers action to get CI passing [#1731](https://github.com/jupyterlab/jupyter-ai/pull/1731) ([@jasongrout](https://github.com/jasongrout), [@jarrodmillman](https://github.com/jarrodmillman))
+- fix(scripts): add jupyter_live_content to EXTRA_CHANGELOG_REPOS in generate_release_notes.py [#1708](https://github.com/jupyterlab/jupyter-ai/pull/1708) ([@Yash990-bit](https://github.com/Yash990-bit), [@srdas](https://github.com/srdas))
+
+### Maintenance and upkeep improvements
+
+- Remove the hidden files defaults from `jupyter-ai-core` [#1725](https://github.com/jupyterlab/jupyter-ai/pull/1725) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Update GH actions [#1717](https://github.com/jupyterlab/jupyter-ai/pull/1717) ([@jarrodmillman](https://github.com/jarrodmillman), [@jtpio](https://github.com/jtpio))
+- Use ruff [#1711](https://github.com/jupyterlab/jupyter-ai/pull/1711) ([@jarrodmillman](https://github.com/jarrodmillman))
+- Drop Python 3.10, and Python 3.15 [#1710](https://github.com/jupyterlab/jupyter-ai/pull/1710) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Bump subpackage pins for the next Jupyter AI `3.3.0` release [#1700](https://github.com/jupyterlab/jupyter-ai/pull/1700) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@dlqqq](https://github.com/dlqqq), [@jarrodmillman](https://github.com/jarrodmillman), [@srdas](https://github.com/srdas))
+
+### Documentation improvements
+
+- Add the 3.3 release summary and screenshots [#1736](https://github.com/jupyterlab/jupyter-ai/pull/1736) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Add Pi to the documentation [#1732](https://github.com/jupyterlab/jupyter-ai/pull/1732) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Add minimal governance information [#1730](https://github.com/jupyterlab/jupyter-ai/pull/1730) ([@jarrodmillman](https://github.com/jarrodmillman), [@arjxn-py](https://github.com/arjxn-py), [@jasongrout](https://github.com/jasongrout))
+- Defer personas roadmap [#1719](https://github.com/jupyterlab/jupyter-ai/pull/1719) ([@jarrodmillman](https://github.com/jarrodmillman), [@jtpio](https://github.com/jtpio))
+- docs: fix jupyter-ai-magic-commands URL and dedup jupyterlab-ai-commands [#1715](https://github.com/jupyterlab/jupyter-ai/pull/1715) ([@Yash990-bit](https://github.com/Yash990-bit), [@jarrodmillman](https://github.com/jarrodmillman))
+- docs: update license copyright holder [#1693](https://github.com/jupyterlab/jupyter-ai/pull/1693) ([@nightcityblade](https://github.com/nightcityblade), [@jarrodmillman](https://github.com/jarrodmillman), [@srdas](https://github.com/srdas))
+- Broaden the documentation to the ways of using AI in Jupyter [#1681](https://github.com/jupyterlab/jupyter-ai/pull/1681) ([@jtpio](https://github.com/jtpio), [@Zsailer](https://github.com/Zsailer), [@brichet](https://github.com/brichet), [@jarrodmillman](https://github.com/jarrodmillman))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-09-03&to=2026-12-11&type=c))
+
+@arjxn-py ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Aarjxn-py+updated%3A2026-09-03..2026-12-11&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Abrichet+updated%3A2026-09-03..2026-12-11&type=Issues)) | @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jarrodmillman ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajarrodmillman+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajasongrout+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajtpio+updated%3A2026-09-03..2026-12-11&type=Issues)) | @nightcityblade ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Anightcityblade+updated%3A2026-09-03..2026-12-11&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-09-03..2026-12-11&type=Issues)) | @Yash990-bit ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AYash990-bit+updated%3A2026-09-03..2026-12-11&type=Issues)) | @Zsailer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AZsailer+updated%3A2026-09-03..2026-12-11&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
+## 3.3.0rc0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.2.0...97a8d7044b86bd5bc48e2c9d1a5e41539b747828))
+
+### Enhancements made
+
+- Add the `jupyter-ai-core` package [#1709](https://github.com/jupyterlab/jupyter-ai/pull/1709) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+
+### Bugs fixed
+
+- Update maintainers action to get CI passing [#1731](https://github.com/jupyterlab/jupyter-ai/pull/1731) ([@jasongrout](https://github.com/jasongrout), [@jarrodmillman](https://github.com/jarrodmillman))
+- fix(scripts): add jupyter_live_content to EXTRA_CHANGELOG_REPOS in generate_release_notes.py [#1708](https://github.com/jupyterlab/jupyter-ai/pull/1708) ([@Yash990-bit](https://github.com/Yash990-bit), [@srdas](https://github.com/srdas))
+
+### Maintenance and upkeep improvements
+
+- Remove the hidden files defaults from `jupyter-ai-core` [#1725](https://github.com/jupyterlab/jupyter-ai/pull/1725) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Update GH actions [#1717](https://github.com/jupyterlab/jupyter-ai/pull/1717) ([@jarrodmillman](https://github.com/jarrodmillman), [@jtpio](https://github.com/jtpio))
+- Use ruff [#1711](https://github.com/jupyterlab/jupyter-ai/pull/1711) ([@jarrodmillman](https://github.com/jarrodmillman))
+- Drop Python 3.10, and Python 3.15 [#1710](https://github.com/jupyterlab/jupyter-ai/pull/1710) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Bump subpackage pins for the next Jupyter AI `3.3.0` release [#1700](https://github.com/jupyterlab/jupyter-ai/pull/1700) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@dlqqq](https://github.com/dlqqq), [@jarrodmillman](https://github.com/jarrodmillman), [@srdas](https://github.com/srdas))
+
+### Documentation improvements
+
+- Add the 3.3 release summary and screenshots [#1736](https://github.com/jupyterlab/jupyter-ai/pull/1736) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Add Pi to the documentation [#1732](https://github.com/jupyterlab/jupyter-ai/pull/1732) ([@jtpio](https://github.com/jtpio), [@jarrodmillman](https://github.com/jarrodmillman))
+- Add minimal governance information [#1730](https://github.com/jupyterlab/jupyter-ai/pull/1730) ([@jarrodmillman](https://github.com/jarrodmillman), [@arjxn-py](https://github.com/arjxn-py), [@jasongrout](https://github.com/jasongrout))
+- Defer personas roadmap [#1719](https://github.com/jupyterlab/jupyter-ai/pull/1719) ([@jarrodmillman](https://github.com/jarrodmillman), [@jtpio](https://github.com/jtpio))
+- docs: fix jupyter-ai-magic-commands URL and dedup jupyterlab-ai-commands [#1715](https://github.com/jupyterlab/jupyter-ai/pull/1715) ([@Yash990-bit](https://github.com/Yash990-bit), [@jarrodmillman](https://github.com/jarrodmillman))
+- docs: update license copyright holder [#1693](https://github.com/jupyterlab/jupyter-ai/pull/1693) ([@nightcityblade](https://github.com/nightcityblade), [@jarrodmillman](https://github.com/jarrodmillman), [@srdas](https://github.com/srdas))
+- Broaden the documentation to the ways of using AI in Jupyter [#1681](https://github.com/jupyterlab/jupyter-ai/pull/1681) ([@jtpio](https://github.com/jtpio), [@Zsailer](https://github.com/Zsailer), [@brichet](https://github.com/brichet), [@jarrodmillman](https://github.com/jarrodmillman))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-09-03&to=2026-12-11&type=c))
+
+@arjxn-py ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Aarjxn-py+updated%3A2026-09-03..2026-12-11&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Abrichet+updated%3A2026-09-03..2026-12-11&type=Issues)) | @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jarrodmillman ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajarrodmillman+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajasongrout+updated%3A2026-09-03..2026-12-11&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajtpio+updated%3A2026-09-03..2026-12-11&type=Issues)) | @nightcityblade ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Anightcityblade+updated%3A2026-09-03..2026-12-11&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-09-03..2026-12-11&type=Issues)) | @Yash990-bit ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AYash990-bit+updated%3A2026-09-03..2026-12-11&type=Issues)) | @Zsailer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3AZsailer+updated%3A2026-09-03..2026-12-11&type=Issues))
+
+## 3.2.0
+
+**[Click here](https://jupyter-ai.readthedocs.io/en/stable/releases/v3.2.0.html) for the complete v3.2.0 release notes, now published on our official documentation site.**
+
+The changelog that follows is specific to the `jupyterlab/jupyter-ai` repo - they mostly include updates to documentation, version ranges, and GitHub workflows. All source code now lives in Jupyter AI's various subpackages, whose changes are reported in the official documentation linked above.
+
+______________________________________________________________________
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.1.3...1bf6bb4b7dc89cca498bc5c0a563ac9bbb520df7))
+
+### Enhancements made
+
+- Prep v3.2.0 release [#1665](https://github.com/jupyterlab/jupyter-ai/pull/1665) ([@dlqqq](https://github.com/dlqqq))
+- Prep Jupyter AI v3.2.0rc0 release [#1654](https://github.com/jupyterlab/jupyter-ai/pull/1654) ([@dlqqq](https://github.com/dlqqq))
+- Prep Jupyter AI v3.2.0a1 release [#1651](https://github.com/jupyterlab/jupyter-ai/pull/1651) ([@dlqqq](https://github.com/dlqqq))
+- Bump versions for v3.2.0a0 pre-release [#1649](https://github.com/jupyterlab/jupyter-ai/pull/1649) ([@dlqqq](https://github.com/dlqqq))
+
+### Bugs fixed
+
+- Fix E2E CI for Jupyter AI v3.2.0 [#1659](https://github.com/jupyterlab/jupyter-ai/pull/1659) ([@dlqqq](https://github.com/dlqqq))
+
+### Maintenance and upkeep improvements
+
+- Bump dependencies for v3.2.0rc1 [#1661](https://github.com/jupyterlab/jupyter-ai/pull/1661) ([@dlqqq](https://github.com/dlqqq), [@brichet](https://github.com/brichet))
+- Route AI frontend commands to specific web clients [#1653](https://github.com/jupyterlab/jupyter-ai/pull/1653) ([@dlqqq](https://github.com/dlqqq))
+
+### Documentation improvements
+
+- Update banner and roadmap to reflect v3.2.0 release [#1663](https://github.com/jupyterlab/jupyter-ai/pull/1663) ([@dlqqq](https://github.com/dlqqq))
+- Add Jupyter AI v3.2.0 release notes [#1662](https://github.com/jupyterlab/jupyter-ai/pull/1662) ([@dlqqq](https://github.com/dlqqq))
+- Add release process documentation [#1658](https://github.com/jupyterlab/jupyter-ai/pull/1658) ([@dlqqq](https://github.com/dlqqq))
+- docs: update Codex ACP package name [#1648](https://github.com/jupyterlab/jupyter-ai/pull/1648) ([@vangberg](https://github.com/vangberg), [@dlqqq](https://github.com/dlqqq), [@srdas](https://github.com/srdas))
+- Add plausible stats [#1647](https://github.com/jupyterlab/jupyter-ai/pull/1647) ([@jasongrout](https://github.com/jasongrout), [@dlqqq](https://github.com/dlqqq))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-08-14&to=2026-09-03&type=c))
+
+@brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Abrichet+updated%3A2026-08-14..2026-09-03&type=Issues)) | @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-08-14..2026-09-03&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajasongrout+updated%3A2026-08-14..2026-09-03&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-08-14..2026-09-03&type=Issues)) | @vangberg ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Avangberg+updated%3A2026-08-14..2026-09-03&type=Issues))
+
+## 3.2.0rc1
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.2.0rc0...af349004eda3e5e8e1d7a4c3ca0b364173085a78))
+
+### Bugs fixed
+
+- Fix E2E CI for Jupyter AI v3.2.0 [#1659](https://github.com/jupyterlab/jupyter-ai/pull/1659) ([@dlqqq](https://github.com/dlqqq))
+
+### Maintenance and upkeep improvements
+
+- Bump dependencies for v3.2.0rc1 [#1661](https://github.com/jupyterlab/jupyter-ai/pull/1661) ([@dlqqq](https://github.com/dlqqq))
+
+### Documentation improvements
+
+- Add release process documentation [#1658](https://github.com/jupyterlab/jupyter-ai/pull/1658) ([@dlqqq](https://github.com/dlqqq))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-08-28&to=2026-09-03&type=c))
+
+@dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-08-28..2026-09-03&type=Issues))
+
+## 3.2.0rc0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.2.0a1...a962d70690acff7de530206bd5b5bfd753449907))
+
+### Enhancements made
+
+- Prep Jupyter AI v3.2.0rc0 release [#1654](https://github.com/jupyterlab/jupyter-ai/pull/1654) ([@dlqqq](https://github.com/dlqqq))
+
+### Maintenance and upkeep improvements
+
+- Route AI frontend commands to specific web clients [#1653](https://github.com/jupyterlab/jupyter-ai/pull/1653) ([@dlqqq](https://github.com/dlqqq))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-08-25&to=2026-08-28&type=c))
+
+@dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-08-25..2026-08-28&type=Issues))
+
+## 3.2.0a1
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.2.0a0...11717ccbc91fa1ec37e7e00923bd440e252d0e9a))
+
+### Enhancements made
+
+- Prep Jupyter AI v3.2.0a1 release [#1651](https://github.com/jupyterlab/jupyter-ai/pull/1651) ([@dlqqq](https://github.com/dlqqq))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-08-24&to=2026-08-25&type=c))
+
+@dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-08-24..2026-08-25&type=Issues))
+
+## 3.2.0a0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.1.3...145720a0b0e974843d940c67b411a35f15dd50e4))
+
+### Enhancements made
+
+- Bump versions for v3.2.0a0 pre-release [#1649](https://github.com/jupyterlab/jupyter-ai/pull/1649) ([@dlqqq](https://github.com/dlqqq))
+
+### Documentation improvements
+
+- docs: update Codex ACP package name [#1648](https://github.com/jupyterlab/jupyter-ai/pull/1648) ([@vangberg](https://github.com/vangberg), [@dlqqq](https://github.com/dlqqq), [@srdas](https://github.com/srdas))
+- Add plausible stats [#1647](https://github.com/jupyterlab/jupyter-ai/pull/1647) ([@jasongrout](https://github.com/jasongrout), [@dlqqq](https://github.com/dlqqq))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-08-14&to=2026-08-24&type=c))
+
+@dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-08-14..2026-08-24&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Ajasongrout+updated%3A2026-08-14..2026-08-24&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-08-14..2026-08-24&type=Issues)) | @vangberg ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Avangberg+updated%3A2026-08-14..2026-08-24&type=Issues))
+
+**[Click here](https://jupyter-ai.readthedocs.io/en/stable/releases/v3.1.3.html) for the complete v3.1.3 release notes, now published on our official documentation site.**
+
+The changelog that follows is specific to the `jupyterlab/jupyter-ai repo` - they mostly include updates to documentation, version ranges, and GitHub workflows. All source code now lives in Jupyter AI's various subpackages, whose changes are reported in the official documentation linked above.
+
+______________________________________________________________________
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.1.2...cc3a32c6ae31c7c00cc3ae9f0e3238d91723d738))
+
+### Enhancements made
+
+- Bump versions for Jupyter AI v3.1.3 release [#1646](https://github.com/jupyterlab/jupyter-ai/pull/1646) ([@dlqqq](https://github.com/dlqqq))
+
+### Documentation improvements
+
+- Add Jupyter AI v3.1.3 release notes [#1645](https://github.com/jupyterlab/jupyter-ai/pull/1645) ([@dlqqq](https://github.com/dlqqq))
+- Add proposal to decouple RTC [#1642](https://github.com/jupyterlab/jupyter-ai/pull/1642) ([@dlqqq](https://github.com/dlqqq), [@brichet](https://github.com/brichet))
+- docs: explain how Jupyter AI interacts with agents [#1639](https://github.com/jupyterlab/jupyter-ai/pull/1639) ([@uuzzrm](https://github.com/uuzzrm), [@srdas](https://github.com/srdas))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-07-30&to=2026-08-14&type=c))
+
+@brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Abrichet+updated%3A2026-07-30..2026-08-14&type=Issues)) | @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-07-30..2026-08-14&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-07-30..2026-08-14&type=Issues)) | @uuzzrm ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Auuzzrm+updated%3A2026-07-30..2026-08-14&type=Issues))
+
 ## 3.1.2
 
 ([Full Changelog](https://github.com/jupyterlab/jupyter-ai/compare/v3.1.1...add456fd8c986d652fec3f85506a7115f3d89b0e))
@@ -22,8 +259,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-ai/graphs/contributors?from=2026-07-27&to=2026-07-30&type=c))
 
 @dlqqq ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Adlqqq+updated%3A2026-07-27..2026-07-30&type=Issues)) | @srdas ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-ai+involves%3Asrdas+updated%3A2026-07-27..2026-07-30&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 3.1.1
 
