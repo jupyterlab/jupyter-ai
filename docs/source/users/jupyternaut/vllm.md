@@ -1,18 +1,14 @@
 # Jupyternaut with vLLM
 
-[(Return to the Chat Interface page)](index.md#vllm-usage)
+{ref}`(Return to the Jupyternaut page) <jupyternaut-vllm>`
 
 `vLLM` is a fast and easy-to-use library for LLM inference and serving. The [vLLM website](https://docs.vllm.ai/en/latest/) explains installation and usage.
-
-:::{note}
-To use `vLLM` via `OpenRouter` as described below you will need to upgrade to `jupyter-ai >= 2.29.1`.
-:::
 
 Depending on your hardware set up you will install `vLLM` using these [instructions](https://docs.vllm.ai/en/latest/getting_started/installation/index.html). It is best to install it in a dedicated python environment.
 
 Once it is installed you may start serving any model with the command:
 
-```python
+```bash
 vllm serve <model_name>
 ```
 
@@ -24,7 +20,7 @@ As an example, the deployment of the `Phi-3-mini-4k-instruct` model is shown bel
 
 `vllm` serves up the model at the following URL: `http://<url>:8000/v1`
 
-Therefore, to use a model from a vLLM server, make sure to type in the model id in the Jupyternaut settings and also add the URL into the `base_api` model parameter (in the same way as shown for Ollama above).
+To use a model from a vLLM server, define a custom model in the Jupyternaut settings with the ID `hosted_vllm/<model_name>`, and set its `api_base` parameter to this URL, in the same way as {ref}`for Ollama <jupyternaut-ollama>`.
 
 <!-- Start up Jupyter AI and update the AI Settings as follows (notice that we are using [OpenRouter](openrouter.md) as the provider, which is a unified interface for LLMs based on OpenAI's API interface):
 
@@ -44,4 +40,4 @@ The model may be used in Jupyter AI's chat interface as shown in the example bel
     alt="Screen shot of using vllm in Jupyter AI chat."
     class="screenshot"  width="75%"/> -->
 
-[(Return to the Chat Interface page)](index.md#vllm-usage)
+{ref}`(Return to the Jupyternaut page) <jupyternaut-vllm>`
