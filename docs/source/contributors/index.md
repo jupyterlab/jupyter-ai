@@ -180,6 +180,46 @@ uv run jupyter lab --config=jupyter_server_config.py --notebook-dir=<start_direc
 
 - `just reinstall`: reinstall the current submodule package
 
+## Git conventions
+
+When working in a Jupyter AI repository, including the packages under
+`jupyter-ai-contrib`, keep the official repository as `origin` and your fork as
+`self` (or your GitHub username). This makes it clear which remote receives
+official updates and which one receives your working branches.
+
+- Keep `main` tracking `origin/main`.
+- Create feature branches from `main` and push them to your fork.
+- Open pull requests against the official repository.
+- Update feature branches by rebasing on `main` rather than merging `main`
+  into them.
+
+For example, after cloning the official repository:
+
+```bash
+git clone git@github.com:jupyterlab/jupyter-ai.git
+cd jupyter-ai
+git remote add self git@github.com:<your-username>/jupyter-ai.git
+git switch -c my-feature
+git push -u self
+```
+
+If `main` is not already tracking `origin/main`, set it with:
+
+```bash
+git branch --set-upstream-to=origin/main main
+```
+
+To update your feature branch with the latest `main`:
+
+```bash
+git fetch origin
+git switch main
+git merge --ff-only origin/main
+git switch my-feature
+git rebase main
+git push --force-with-lease
+```
+
 ## Building documentation
 
 The `just install` script should automatically install the documentation
