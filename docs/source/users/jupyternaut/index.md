@@ -111,6 +111,14 @@ For details on enabling model access in your AWS account, please see our dedicat
 
 Jupyternaut enables use of language models accessible through [OpenRouter](https://openrouter.ai)'s unified interface. Add your key as `OPENROUTER_API_KEY`, then define a custom model with the ID `openrouter/<model>`, where `<model>` is the model name on OpenRouter.
 
+When using another OpenAI-compatible hosted endpoint, follow the provider's documentation for the
+base URL. If its Chat Completions API is mounted under `/v1`, enter the `/v1` root, for example
+`https://HOST/v1`, rather than appending `/chat/completions`. The exact path depends on the host.
+
+Do not select an embedding model on a host that only supports Chat Completions. Either leave the
+embedding model unset or configure an embedding model from a provider that supports its embeddings
+API. This is particularly important when using `/learn` or retrieval-augmented generation.
+
 (jupyternaut-ollama)=
 ### Ollama usage
 
